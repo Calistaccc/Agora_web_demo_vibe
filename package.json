@@ -1,0 +1,12 @@
+{
+  "name": "agora-1v1-web-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal Agora Web 1-to-1 audio/video call demo with a local token server.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "agora-token": "^2.0.5"
+  }
+}

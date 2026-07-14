@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agora 1 对 1 通话</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="call-panel" aria-label="Agora 1 对 1 通话控制台">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Agora Web RTC</p>
+            <h1>1 对 1 音视频通话</h1>
+          </div>
+          <span id="connectionState" class="status-pill">未加入</span>
+        </header>
+
+        <form id="joinForm" class="join-form">
+          <label>
+            <span>频道名</span>
+            <input
+              id="channelInput"
+              name="channel"
+              type="text"
+              value="test-room"
+              autocomplete="off"
+              required
+            />
+          </label>
+
+          <label>
+            <span>UID</span>
+            <input
+              id="uidInput"
+              name="uid"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="自动分配"
+            />
+          </label>
+
+          <label>
+            <span>临时 Token</span>
+            <input
+              id="tokenInput"
+              name="token"
+              type="text"
+              autocomplete="off"
+              placeholder="留空则请求本地 token server"
+            />
+          </label>
+
+          <div class="primary-actions">
+            <button id="joinButton" class="button button-primary" type="submit">
+              加入
+            </button>
+            <button id="leaveButton" class="button" type="button" disabled>
+              离开
+            </button>
+          </div>
+        </form>
+
+        <div class="media-grid">
+          <section class="video-card" aria-label="本地视频">
+            <div class="video-heading">
+              <span>本地</span>
+              <span id="localUid" class="uid-label">--</span>
+            </div>
+            <div id="localPlayer" class="player">
+              <span class="placeholder">等待加入</span>
+            </div>
+          </section>
+
+          <section class="video-card" aria-label="远端视频">
+            <div class="video-heading">
+              <span>远端</span>
+              <span id="remoteUid" class="uid-label">--</span>
+            </div>
+            <div id="remotePlayer" class="player">
+              <span class="placeholder">等待对方加入</span>
+            </div>
+          </section>
+        </div>
+
+        <div class="toolbar" aria-label="通话控制">
+          <button
+            id="micButton"
+            class="icon-button"
+            type="button"
+            disabled
+            aria-pressed="true"
+            title="麦克风"
+          >
+            <span aria-hidden="true">Mic</span>
+          </button>
+          <button
+            id="cameraButton"
+            class="icon-button"
+            type="button"
+            disabled
+            aria-pressed="true"
+            title="摄像头"
+          >
+            <span aria-hidden="true">Cam</span>
+          </button>
+        </div>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="https://download.agora.io/sdk/release/AgoraRTC_N.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
